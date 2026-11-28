@@ -221,3 +221,11 @@ __marimo__/
 # Local files and directories
 .DS_Store
 Paper.pdf
+
+# RAG vs MeMo demo — user-supplied papers (copyrighted content)
+papers/*.txt
+
+# Node / Web frontend
+node_modules/
+web/node_modules/
+web/dist/

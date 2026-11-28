@@ -193,6 +193,53 @@ All MEMO eval scripts launch two vLLM servers — one for EM, one for MEM — an
 
 ---
 
+## RAG vs MeMo — Interactive Demo
+
+This fork adds a **split-screen web UI** that lets you compare Standard RAG (BM25 Top-3) against MeMo's structured multi-turn protocol side by side, using any PDF as the test corpus.
+
+### What's included
+
+| File | Purpose |
+| :--- | :--- |
+| `live_memo.py` | Core MeMo 3-stage pipeline (Grounding → Follow-up → Synthesis) |
+| `rag_vs_memo.py` | RAG vs MeMo arena with BM25 retrieval and MeMo structured protocol |
+| `api_server.py` | FastAPI backend serving `/api/rag` and `/api/memo` endpoints |
+| `demo_memo.py` | Step-by-step MeMo protocol walkthrough (CLI) |
+| `web/` | React + Vite + Tailwind CSS v4 split-screen frontend |
+
+### Quick start
+
+```bash
+# 1. Set your API key (Groq free tier works)
+$env:GROQ_API_KEY = "gsk_..."    # PowerShell
+# export GROQ_API_KEY="gsk_..."  # bash
+
+# 2. Place your PDF in papers/ and extract text
+#    The code expects: papers/minds-brains-and-programs.txt
+#    (You must supply your own copy of the source PDF)
+
+# 3. Start the backend
+pip install fastapi uvicorn rank-bm25 pypdf groq
+python -m uvicorn api_server:app --reload --port 8000
+
+# 4. Start the frontend
+cd web
+npm install
+npm run dev
+# Open http://localhost:5173
+```
+
+### Modes
+
+- **Split (120B / 27B)** — Executive uses gpt-oss-120b, Memory uses qwen3.8-27b (faster, default)
+- **Same (120B)** — Both Executive and Memory use gpt-oss-120b (deeper reasoning, slower)
+- **Paper only** — Answers strictly from the loaded document (no general knowledge)
+- **Ask anything** — Allows general knowledge when the document doesn't cover the question
+
+> **Note:** The `papers/` directory is excluded from this repository to avoid distributing copyrighted content. You need to supply your own PDF and extract it to a `.txt` file before running the demo.
+
+---
+
 ## Citation
 
 If MeMo is useful in your research, please cite:
